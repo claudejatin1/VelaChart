@@ -18,7 +18,18 @@ code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm p
   or write a v5/v6 indicator and click **Add to chart** (or Ctrl/⌘+Enter). Compile and
   runtime errors show in the editor. The last script is kept in localStorage.
 
+- **AI backtesting** (`/backtest/` and `/result/`): a chat page where you attach your scripts
+  (Pine strategies, indicators or plain-language rules) and ask Claude for backtests. ChartBE
+  forwards the chat to Claude, which runs the strategy on Delta candles through ChartBE's
+  backtest MCP server (PineTS engine) and explains the numbers. Each run gets a
+  **View full results** link to `/result/?id=…`: equity and drawdown curves, price with trade
+  markers, performance tables, the trade list (CSV export) and the script. Open it from the
+  chart's **AI Backtest** topbar button, or **Backtest with AI** in the Pine editor.
+  Scripts, the conversation and results are kept in localStorage.
+
 ![Chart with a custom Pine Script indicator](docs/screenshot.png)
+
+![AI backtest chat](docs/ai-backtest-chat.png)
 
 ## Run
 
@@ -35,6 +46,8 @@ Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
 - `src/main.ts`: creates the `VelaWorkspace`, registers the ZebPay provider and the Pine engine.
 - `src/zebpayProvider.ts`: the ZebPay data provider.
 - `src/pineEditor.ts`: the Pine Script editor dialog and its topbar button.
+- `src/backtest/`: the AI backtest chat (`chat.ts`) and results page (`result.ts`, SVG charts in
+  `charts.ts`); entry HTML in `backtest/` and `result/`.
 - `src/dummyData.ts`: the bar generator. Swap it for real bars
   (`{ time, open, high, low, close, volume }`, time in epoch ms).
 - `vendor/`: upstream source for Vela, the Vela Pine adapter and PineTS. See
