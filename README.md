@@ -3,14 +3,16 @@
 A charting view built on [Vela](https://github.com/luxalgo/vela), with Vela's source
 code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm packages).
 
-- **ZebPay futures data** (`src/zebpayProvider.ts`): the symbol search lists every market
-  from `GET futuresbe.zebpay.com/exchange/exchangeInfo`; candles come from
-  `POST futuresbe.zebpay.com/market/klines` (`{ pair, interval, endTime, limit }`), paged
-  backwards for history and polled for the forming bar. Opens on BTCUSDT 15m.
-  The GitHub Pages build routes these through the [ChartBE](https://github.com/claudejatin1/ChartBE)
-  CORS proxy at `https://chartbe.onrender.com` (set via `VITE_ZEBPAY_BASE_URL` in the deploy
-  workflow). Add `?api=<url>` to the page URL to use a different proxy.
-- **Fallback**: if the ZebPay API can't be reached, the chart shows seeded dummy data
+- **Delta Exchange India perpetuals** (`src/deltaProvider.ts`): the symbol search lists every
+  live perpetual from `GET /v2/products?contract_types=perpetual_futures`; candles come from
+  `GET /v2/history/candles` (`resolution, symbol, start, end` in seconds), paged backwards for
+  history and polled for the forming bar. Opens on BTCUSD 15m.
+  Requests go through the [ChartBE](https://github.com/claudejatin1/ChartBE) CORS proxy at
+  `https://chartbe.onrender.com/delta/...` (base set via `VITE_API_BASE_URL` in the deploy
+  workflow). Add `?api=<url>` to the page URL to use a different ChartBE instance.
+- **ZebPay** (`src/zebpayProvider.ts`) is kept but unused: ZebPay's Cloudflare blocks
+  datacenter IPs, including Render's.
+- **Fallback**: if the API can't be reached, the chart shows seeded dummy data
   (`src/dummyData.ts`) and a notice.
 - **Custom Pine Script**: the **Pine Script** button in the topbar opens an editor. Paste
   or write a v5/v6 indicator and click **Add to chart** (or Ctrl/⌘+Enter). Compile and

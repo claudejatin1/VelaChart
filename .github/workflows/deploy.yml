@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_ZEBPAY_BASE_URL: https://chartbe.onrender.com
+          VITE_API_BASE_URL: https://chartbe.onrender.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
