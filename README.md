@@ -15,7 +15,7 @@ code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm p
 - **Fallback**: if the API can't be reached, the chart shows seeded dummy data
   (`src/dummyData.ts`) and a notice.
 - **Custom Pine Script**: the **Pine Script** button in the topbar opens an editor. Paste
-  or write a v5/v6 indicator and click **Add to chart** (or Ctrl/⌘+Enter). Compile and
+  or write a v4/v5/v6 indicator (v4 is converted to v5 automatically) and click **Add to chart** (or Ctrl/⌘+Enter). Compile and
   runtime errors show in the editor. The last script is kept in localStorage.
 
 - **AI backtesting** (`/backtest/` and `/result/`): a chat page where you attach your scripts
