@@ -8,7 +8,7 @@ import { ZEBPAY_DEFAULT_BASE_URL, ZebpayProvider } from './zebpayProvider';
 installPineEditor();
 
 // ZebPay API base URL: `?api=<url>` on the page, else VITE_ZEBPAY_BASE_URL at build
-// time, else ZebPay directly. Point it at a CORS proxy if the browser is blocked.
+// time (the Pages build sets it to the ChartBE proxy), else ZebPay directly.
 const apiBase =
     new URLSearchParams(location.search).get('api') ||
     (import.meta.env.VITE_ZEBPAY_BASE_URL as string | undefined) ||

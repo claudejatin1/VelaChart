@@ -7,8 +7,9 @@ code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm p
   from `GET futuresbe.zebpay.com/exchange/exchangeInfo`; candles come from
   `POST futuresbe.zebpay.com/market/klines` (`{ pair, interval, endTime, limit }`), paged
   backwards for history and polled for the forming bar. Opens on BTCUSDT 15m.
-  Add `?api=<url>` to the page URL (or set `VITE_ZEBPAY_BASE_URL` at build time) to route
-  requests through a proxy if the browser can't call ZebPay directly.
+  The GitHub Pages build routes these through the [ChartBE](https://github.com/claudejatin1/ChartBE)
+  CORS proxy at `https://chartbe.onrender.com` (set via `VITE_ZEBPAY_BASE_URL` in the deploy
+  workflow). Add `?api=<url>` to the page URL to use a different proxy.
 - **Fallback**: if the ZebPay API can't be reached, the chart shows seeded dummy data
   (`src/dummyData.ts`) and a notice.
 - **Custom Pine Script**: the **Pine Script** button in the topbar opens an editor. Paste
