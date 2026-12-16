@@ -3,9 +3,14 @@
 A charting view built on [Vela](https://github.com/luxalgo/vela), with Vela's source
 code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm packages).
 
-- **Dummy data**: 1,000 hourly candles of seeded random-walk OHLCV (`src/dummyData.ts`),
-  shown in Vela's full workspace (topbar, drawing tools, indicators, volume, range bar).
-  Fully offline.
+- **ZebPay futures data** (`src/zebpayProvider.ts`): the symbol search lists every market
+  from `GET futuresbe.zebpay.com/exchange/exchangeInfo`; candles come from
+  `POST futuresbe.zebpay.com/market/klines` (`{ pair, interval, endTime, limit }`), paged
+  backwards for history and polled for the forming bar. Opens on BTCUSDT 15m.
+  Add `?api=<url>` to the page URL (or set `VITE_ZEBPAY_BASE_URL` at build time) to route
+  requests through a proxy if the browser can't call ZebPay directly.
+- **Fallback**: if the ZebPay API can't be reached, the chart shows seeded dummy data
+  (`src/dummyData.ts`) and a notice.
 - **Custom Pine Script**: the **Pine Script** button in the topbar opens an editor. Paste
   or write a v5/v6 indicator and click **Add to chart** (or Ctrl/⌘+Enter). Compile and
   runtime errors show in the editor. The last script is kept in localStorage.
@@ -24,7 +29,8 @@ Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Layout
 
-- `src/main.ts`: creates the `VelaWorkspace` and registers the Pine engine.
+- `src/main.ts`: creates the `VelaWorkspace`, registers the ZebPay provider and the Pine engine.
+- `src/zebpayProvider.ts`: the ZebPay data provider.
 - `src/pineEditor.ts`: the Pine Script editor dialog and its topbar button.
 - `src/dummyData.ts`: the bar generator. Swap it for real bars
   (`{ time, open, high, low, close, volume }`, time in epoch ms).
