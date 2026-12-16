@@ -35,11 +35,25 @@ registerIcon(
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
 );
 
+registerIcon(
+    'ai-backtest',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/><path d="M18 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>',
+);
+
 /** Adds a "Pine Script" button to the topbar that opens an editor for custom scripts. */
 export function installPineEditor(): void {
     const style = document.createElement('style');
     style.textContent = CSS;
     document.head.appendChild(style);
+
+    registerWidgetAction({
+        id: 'velachart.ai-backtest',
+        target: 'topbar',
+        label: 'AI Backtest',
+        icon: 'ai-backtest',
+        align: 'left',
+        run: () => { location.href = `./backtest/${location.search}`; },
+    });
 
     registerWidgetAction({
         id: 'velachart.pine-editor',
@@ -61,8 +75,9 @@ function openEditor(chart: Vela): void {
             <header><span>Pine Script editor</span><button type="button" aria-label="Close">×</button></header>
             <textarea spellcheck="false" wrap="off"></textarea>
             <footer>
-                <div class="status">Write or paste a Pine Script (v5/v6) indicator, then add it to the chart.</div>
+                <div class="status">Write or paste a Pine Script (v4, v5 or v6) indicator, then add it to the chart.</div>
                 <button type="button" data-act="example">Load example</button>
+                <button type="button" data-act="backtest" title="Open the AI backtest chat with this script attached">Backtest with AI</button>
                 <button type="button" class="primary" data-act="add">Add to chart</button>
             </footer>
         </div>`;
@@ -121,6 +136,12 @@ function openEditor(chart: Vela): void {
     backdrop.querySelector('[data-act="example"]')!.addEventListener('click', () => {
         textarea.value = EXAMPLE;
         setStatus('Example loaded.');
+    });
+    backdrop.querySelector('[data-act="backtest"]')!.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, textarea.value);
+        const q = new URLSearchParams(location.search);
+        q.set('script', 'pine-editor');
+        location.href = `./backtest/?${q}`;
     });
     addBtn.addEventListener('click', add);
     document.addEventListener('keydown', onKey, true);

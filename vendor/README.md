@@ -20,3 +20,11 @@ Only the third-party runtime deps stay on npm (`@zag-js/*` for the UI kit; `acor
 Note: because `vela-pinets` and `pinets` are AGPL-3.0, the app that bundles them must be
 offered under AGPL-3.0 with its source available to users (this repo being public covers
 that), unless a commercial PineTS license is obtained.
+
+## Local changes
+
+- `pinets/src/transpiler/pineToJS/v4tov5.ts` (new) + `pinets/src/Indicator/Indicator.class.ts`:
+  Pine Script v3/v4 sources are converted to v5 before transpiling (namespaced built-ins,
+  `study()` → `indicator()`, typed `input.*()`, `iff()` → `?:`, `transp=` → `color.new()`,
+  strategy `long=` → `direction=`). Also exported from `pinets/src/index.ts`.
+  ChartBE bundles this same source, so rebuild its `vendor/pinets.mjs` after changing it.

@@ -69,5 +69,14 @@ export default defineConfig({
     // Relative base so the build works from a GitHub Pages project path (/VelaChart/).
     base: './',
     plugins: [vendoredSource()],
-    build: { chunkSizeWarningLimit: 4000 },
+    build: {
+        chunkSizeWarningLimit: 4000,
+        rollupOptions: {
+            input: {
+                main: resolve(__dirname, 'index.html'),
+                backtest: resolve(__dirname, 'backtest/index.html'),
+                result: resolve(__dirname, 'result/index.html'),
+            },
+        },
+    },
 });
