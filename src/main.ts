@@ -4,7 +4,7 @@ import { generateDummyBars } from './dummyData';
 import { installPineEditor } from './pineEditor';
 import { DeltaProvider } from './deltaProvider';
 
-// Register the "Pine Script" topbar button before the workspace builds its chrome.
+// Register the "Pine Script" and "My scripts" topbar buttons before the workspace builds its chrome.
 installPineEditor();
 
 // ChartBE proxy base URL: `?api=<url>` on the page, else VITE_API_BASE_URL at build
