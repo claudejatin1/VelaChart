@@ -28,6 +28,10 @@ export interface StrategyState {
     /** Largest peak-to-trough equity drop / trough-to-peak rise, in account currency. */
     maxDrawdown: number;
     maxRunup: number;
+    /** The same drop / rise as a percent of the equity peak / trough it started from.
+     *  Absent when the engine does not compute it. */
+    maxDrawdownPct?: number;
+    maxRunupPct?: number;
     initialCapital: number;
     /**
      * Compound annual growth of the account over the backtest, in percent. Absent when the

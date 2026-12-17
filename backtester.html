@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VelaChart: strategy backtester</title>
+  </head>
+  <body class="bt">
+    <header class="bt-header">
+      <a class="bt-back" href="./">← Chart</a>
+      <h1>Strategy backtester</h1>
+      <span class="bt-sub">Run a Pine Script strategy on Delta Exchange India candles</span>
+    </header>
+    <main class="bt-main">
+      <section class="bt-left">
+        <div id="chart" class="bt-chart"></div>
+        <div class="bt-results" id="results">
+          <nav class="bt-tabs">
+            <button type="button" data-tab="overview" class="active">Overview</button>
+            <button type="button" data-tab="trades">List of trades</button>
+            <button type="button" data-tab="equity">Equity curve</button>
+          </nav>
+          <div class="bt-tab" data-pane="overview"><p class="bt-empty">Write or pick a strategy and press <b>Run backtest</b>.</p></div>
+          <div class="bt-tab" data-pane="trades" hidden></div>
+          <div class="bt-tab" data-pane="equity" hidden></div>
+        </div>
+      </section>
+      <aside class="bt-side">
+        <div class="bt-row">
+          <label for="example">Examples</label>
+          <select id="example"><option value="">Load an example…</option></select>
+        </div>
+        <textarea id="source" spellcheck="false" wrap="off" aria-label="Pine Script strategy"></textarea>
+        <fieldset class="bt-settings">
+          <legend>Settings <small>(blank = use the script's strategy() values)</small></legend>
+          <label>Initial capital <input id="capital" type="number" min="0" step="any" placeholder="from script" /></label>
+          <label>Order size, % of equity <input id="qtyPct" type="number" min="0" step="any" placeholder="from script" /></label>
+          <label>Commission % per side <input id="commission" type="number" min="0" step="any" placeholder="from script" /></label>
+          <label>History (bars)
+            <select id="bars">
+              <option value="1000">1,000</option>
+              <option value="2000" selected>2,000</option>
+              <option value="5000">5,000</option>
+              <option value="10000">10,000</option>
+              <option value="20000">20,000</option>
+            </select>
+          </label>
+        </fieldset>
+        <div class="bt-actions">
+          <div id="status" class="bt-status">Symbol and timeframe are set from the chart's top bar.</div>
+          <button type="button" id="run" class="primary">Run backtest</button>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/src/backtester/main.ts"></script>
+  </body>
+</html>
