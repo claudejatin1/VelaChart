@@ -20,6 +20,19 @@ code vendored into `vendor/` so we can change it directly (no `@luxalgo/*` npm p
 
 ![Chart with a custom Pine Script indicator](docs/screenshot.png)
 
+## Strategy backtester
+
+`backtester.html` (topbar button **Backtester**, or `/VelaChart/backtester.html`) runs a Pine
+Script `strategy()` (v4, v5 or v6) on the chart's Delta Exchange candles. Pick the symbol and
+timeframe in the chart's top bar, the history depth and optional overrides (initial capital,
+order size % of equity, commission %) in the side panel, and press **Run backtest**. Buy and
+sell fills are drawn on the chart; below it are ROI, win rate, profit factor, max drawdown,
+average trade, long/short breakdown, Sharpe/Sortino, buy & hold, a list of trades (click a
+row to jump to it on the chart) and the equity curve. Orders are simulated by the vendored
+PineTS strategy broker, which follows TradingView's Strategy Tester rules.
+
+![Strategy backtester](docs/backtester.png)
+
 ## Run
 
 ```bash
@@ -34,6 +47,7 @@ Pushes to `main` deploy to GitHub Pages via `.github/workflows/deploy.yml`.
 
 - `src/main.ts`: creates the `VelaWorkspace`, registers the ZebPay provider and the Pine engine.
 - `src/zebpayProvider.ts`: the ZebPay data provider.
+- `src/backtester/`: the strategy backtester page (`main.ts`), its metrics, examples and styles.
 - `src/pineEditor.ts`: the Pine Script editor dialog and its topbar button.
 - `src/dummyData.ts`: the bar generator. Swap it for real bars
   (`{ time, open, high, low, close, volume }`, time in epoch ms).

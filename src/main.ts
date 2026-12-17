@@ -2,19 +2,14 @@ import { VelaWorkspace } from '@luxalgo/vela/workspace';
 import { PineEngine } from '@luxalgo/vela-pinets';
 import { generateDummyBars } from './dummyData';
 import { installPineEditor } from './pineEditor';
-import { DeltaProvider } from './deltaProvider';
+import { createDeltaProvider } from './dataSource';
+import { installBacktesterLink } from './backtester/link';
 
 // Register the "Pine Script" topbar button before the workspace builds its chrome.
 installPineEditor();
+installBacktesterLink();
 
-// ChartBE proxy base URL: `?api=<url>` on the page, else VITE_API_BASE_URL at build
-// time, else the Render deployment. Delta Exchange India data lives under `/delta`.
-const apiBase =
-    new URLSearchParams(location.search).get('api') ||
-    (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
-    'https://chartbe.onrender.com';
-
-const delta = new DeltaProvider(apiBase.replace(/\/$/, '') + '/delta');
+const delta = createDeltaProvider();
 const engines = { pine: () => new PineEngine() };
 
 async function start(): Promise<VelaWorkspace> {

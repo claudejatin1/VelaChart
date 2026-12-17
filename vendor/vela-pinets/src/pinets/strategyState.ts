@@ -22,6 +22,8 @@ interface RawStrategy {
     eventrades?: unknown;
     max_drawdown?: unknown;
     max_runup?: unknown;
+    max_drawdown_percent_value?: unknown;
+    max_runup_percent_value?: unknown;
     initial_capital?: unknown;
     cagr?: unknown;
     sharpe_ratio?: unknown;
@@ -63,6 +65,8 @@ export function toStrategyState(raw: unknown): StrategyState | undefined {
         even: num(s.eventrades),
         maxDrawdown: num(s.max_drawdown),
         maxRunup: num(s.max_runup),
+        ...optNum('maxDrawdownPct', s.max_drawdown_percent_value),
+        ...optNum('maxRunupPct', s.max_runup_percent_value),
         initialCapital: num(s.initial_capital),
         ...optNum('cagr', s.cagr),
         ...optNum('sharpe', s.sharpe_ratio),
