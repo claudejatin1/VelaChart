@@ -72,8 +72,12 @@ export default defineConfig({
     build: {
         chunkSizeWarningLimit: 4000,
         rollupOptions: {
-            // Two pages: the chart (index.html) and the strategy backtester.
-            input: { main: resolve(__dirname, 'index.html'), backtester: resolve(__dirname, 'backtester.html') },
+            // Pages: the chart, the strategy backtester, and the trading-lines POC at /vela/poc/.
+            input: {
+                main: resolve(__dirname, 'index.html'),
+                backtester: resolve(__dirname, 'backtester.html'),
+                poc: resolve(__dirname, 'vela/poc/index.html'),
+            },
         },
     },
 });

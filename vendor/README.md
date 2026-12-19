@@ -28,3 +28,6 @@ that), unless a commercial PineTS license is obtained.
   `study()` → `indicator()`, typed `input.*()`, `iff()` → `?:`, `transp=` → `color.new()`,
   strategy `long=` → `direction=`). Also exported from `pinets/src/index.ts`.
   ChartBE bundles this same source, so rebuild its `vendor/pinets.mjs` after changing it.
+- `vela/src/core/RendererControl.ts`: `chart.renderer.setLayerData(layerId, data)` pushes data
+  to an SDK renderer layer and schedules a repaint, so host-driven layers (the trading lines
+  on `/vela/poc/`) can redraw when their own state changes.

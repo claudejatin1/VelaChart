@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VelaChart: trading lines POC</title>
+  </head>
+  <body class="poc">
+    <header class="poc-header">
+      <a class="poc-back" href="../../">← Chart</a>
+      <h1>Trading lines POC</h1>
+      <span class="poc-sub">Position line, order lines and TP/SL dragging on a simulated live feed</span>
+    </header>
+    <main class="poc-main">
+      <div id="chart" class="poc-chart"></div>
+      <aside class="poc-side">
+        <section>
+          <h2>Feed</h2>
+          <div class="poc-row">
+            <button type="button" id="play">Pause ticks</button>
+            <span class="poc-price">Last <b id="last">–</b></span>
+          </div>
+        </section>
+        <section>
+          <h2>New order</h2>
+          <div class="poc-row">
+            <label for="qty">Qty</label>
+            <input id="qty" type="number" min="1" step="1" value="1" />
+          </div>
+          <div class="poc-grid">
+            <button type="button" class="buy" data-act="market-buy">Buy market</button>
+            <button type="button" class="sell" data-act="market-sell">Sell market</button>
+            <button type="button" class="buy" data-act="limit-buy">Buy limit −1%</button>
+            <button type="button" class="sell" data-act="limit-sell">Sell limit +1%</button>
+            <button type="button" class="buy" data-act="stop-buy">Buy stop +1%</button>
+            <button type="button" class="sell" data-act="stop-sell">Sell stop −1%</button>
+          </div>
+          <button type="button" id="reset" class="poc-reset">Reset all</button>
+        </section>
+        <section>
+          <h2>Account</h2>
+          <dl class="poc-stats" id="stats"></dl>
+        </section>
+        <section class="poc-help">
+          <h2>How to test</h2>
+          <ul>
+            <li>Drag an order line up or down to change its price. Its TP/SL move with it.</li>
+            <li>Press <b>TP</b> or <b>SL</b> on a position or order label and drag to place it. A plain click places it 1% away.</li>
+            <li>Drag TP/SL lines to adjust them. They can't cross the entry price.</li>
+            <li><b>×</b> cancels an order, removes a TP/SL, or closes the position at market.</li>
+            <li>Press Esc while dragging to undo the drag.</li>
+          </ul>
+        </section>
+        <section class="poc-log-wrap">
+          <h2>Event log <button type="button" id="clearlog" class="poc-link">clear</button></h2>
+          <ol class="poc-log" id="log"></ol>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="/src/poc/main.ts"></script>
+  </body>
+</html>

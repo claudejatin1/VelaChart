@@ -49,6 +49,17 @@ export class RendererControl {
     }
 
     /**
+     * VelaChart addition: push a payload onto an SDK renderer layer's data channel
+     * (`registerRendererLayer({ id })`) and schedule a repaint. Lets a host-driven layer
+     * (e.g. trading lines) redraw when its own state changes. Silent on a renderer
+     * without native layers.
+     */
+    setLayerData(layerId: string, data: unknown): this {
+        this.renderer.setNativeData?.(layerId, data);
+        return this;
+    }
+
+    /**
      * Wire the legend rows' HOST-CONTRIBUTED actions (the shells route the plugin
      * registry through this; see `registerLegendAction`). Silent on a renderer without
      * the seam — contributed legend actions simply never show there, same graceful
