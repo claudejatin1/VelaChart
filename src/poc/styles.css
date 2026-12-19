@@ -41,3 +41,22 @@ body.poc {
 .poc-log li { padding: 2px 0; border-bottom: 1px solid #1a1e27; }
 .poc-log time { color: #5d606b; margin-right: 6px; }
 .poc-log .type { color: #5b8cff; margin-right: 6px; }
+
+/* ── phones and narrow tablets: chart on top, controls scroll underneath ── */
+@media (max-width: 760px) {
+    body.poc { overflow: auto; height: auto; min-height: 100%; }
+    .poc-header { flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; position: sticky; top: 0; z-index: 30; }
+    .poc-sub { display: none; }
+    .poc-main { flex-direction: column; flex: none; }
+    .poc-chart { flex: none; height: 62vh; height: 62dvh; min-height: 320px; }
+    .poc-side { width: auto; max-width: none; border-left: 0; border-top: 1px solid #2a2e39; overflow: visible; padding: 8px 12px 24px; }
+    .poc-side button { padding: 10px 10px; font-size: 14px; }
+    .poc-row input { width: 100px; padding: 8px; font-size: 16px; /* 16px stops iOS zooming on focus */ }
+    .poc-log-wrap { min-height: 0; }
+    .poc-log { max-height: 240px; }
+    .poc-help { order: 10; border-bottom: 0 !important; }
+    .poc-log-wrap { border-bottom: 1px solid #1e222d !important; }
+}
+@media (max-width: 380px) {
+    .poc-grid button { font-size: 13px; padding: 9px 6px; }
+}
